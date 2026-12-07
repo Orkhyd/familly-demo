@@ -1,0 +1,38 @@
+{
+  "name": "family-portal",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "DATA_DIR=data-dev RECIPES_TOKEN=dev-recipes-token bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "seed": "bun scripts/seed.ts",
+    "links": "bun scripts/links.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "demo": "bun scripts/demo.ts",
+    "demo:build": "bun demo/build.ts",
+    "verify": "bun scripts/verify.ts",
+    "verify:fast": "bun scripts/verify.ts --fast",
+    "review:pre-prod": "bun scripts/review-pre-prod.ts"
+  },
+  "dependencies": {
+    "@dicebear/core": "9.4.3",
+    "@dicebear/notionists-neutral": "9.4.3",
+    "fullcalendar": "6.1.22",
+    "pdfjs-dist": "6.5.438",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.5",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "1.3.14",
+    "@types/opentype.js": "^1.3.10",
+    "@types/qrcode": "^1.5.6",
+    "@types/sql.js": "1.16.0",
+    "@types/web-push": "^3.6.4",
+    "opentype.js": "1.3.4",
+    "sql.js": "1.16.0",
+    "typescript": "^5"
+  }
+}

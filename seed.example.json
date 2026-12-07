@@ -1,0 +1,11 @@
+{
+  "members": [
+    { "name": "Hélène", "email": "helene@example.fr", "password": "change-me", "color": "#e11d48", "birthday": "1960-10-24" },
+    { "name": "Bruno", "email": "bruno@example.fr", "google_email": "bruno.martin@example.com", "password": "change-me", "color": "#2563eb", "birthday": "1958-03-12" },
+    { "name": "Léa", "email": "lea@example.fr", "password": "change-me", "color": "#16a34a", "birthday": "1995-07-01" }
+  ],
+  "events": [
+    { "title": "Repas de famille", "start": "2026-11-08T12:30:00+01:00", "end": "2026-11-08T16:00:00+01:00", "location": "Chez Hélène et Bruno", "created_by": "lea@example.fr" },
+    { "title": "Noël chez Hélène", "start": "2026-12-24", "end": "2026-12-26", "all_day": true, "notes": "Chacun apporte un dessert" }
+  ]
+}

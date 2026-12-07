@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.3 -195.0 678.7 273.0" width="679" height="273">
+  <title>Familly</title>
+  <defs><path id="word" d="M44.67-54.33L44.67 0L13.33 0L13.33-135.00L111.67-135.00L111.67-107.67L44.67-107.67L44.67-81.67L105.67-81.67L105.67-54.33L44.67-54.33Z M151.50 1.83L151.50 1.83Q133.50 1.83 123.42-6.75Q113.33-15.33 113.33-29.67L113.33-29.67Q113.33-44.50 123.92-52.58Q134.50-60.67 154.17-60.67L154.17-60.67L181-60.67L181-64.33Q181-78.00 163.67-78.00L163.67-78.00Q148.33-78.00 145-67.67L145-67.67L114.67-67.67Q118.17-84.67 130.50-93.33Q142.83-102.00 163.50-102.00L163.50-102.00Q186.33-102.00 198.33-91.92Q210.33-81.83 210.33-62.50L210.33-62.50L210.33-30.00L224.67-30.00L224.67 0L194 0L194-16.67L187-16.67Q181.83-7.67 173.33-2.92Q164.83 1.83 151.50 1.83ZM156.17-21.17L156.17-21.17Q163.50-21.17 169.08-23.67Q174.67-26.17 177.83-30.50Q181-34.83 181-40.17L181-40.17L181-40.67L155.50-40.67Q142.67-40.67 142.67-31.17L142.67-31.17Q142.67-26.33 146.25-23.75Q149.83-21.17 156.17-21.17Z M270 0L239.33 0L239.33-70.00L224.33-70.00L224.33-100.00L255-100.00L255-83.33L262-83.33Q267.67-92.17 276.25-97.00Q284.83-101.83 297.67-101.83L297.67-101.83Q309.83-101.83 318.42-97.75Q327-93.67 332.33-85.83L332.33-85.83L333-85.83Q344.83-101.83 367-101.83L367-101.83Q386.83-101.83 398.42-90.33Q410-78.83 410-59.50L410-59.50L410 0L379.33 0L379.33-53.50Q379.33-74.50 359.67-74.50L359.67-74.50Q340-74.50 340-53.50L340-53.50L340 0L309.33 0L309.33-53.50Q309.33-74.50 289.33-74.50L289.33-74.50Q279.67-74.50 274.83-69.33Q270-64.17 270-53.50L270-53.50L270 0Z M453.50 0L422.83 0L422.83-100.00L453.50-100.00L453.50 0Z M498.17 0L467.50 0L467.50-140.00L498.17-140.00L498.17 0Z M542.83 0L512.17 0L512.17-140.00L542.83-140.00L542.83 0Z M584 40.00L561.67 40.00L561.67 15.33L583 15.33L589.83-1.17L547.33-100.00L579.83-100.00L605.83-36.17L606.50-36.17L632-100.00L663.67-100.00L620.67 0L613.17 17.83Q608.67 28.50 602.42 34.25Q596.17 40.00 584 40.00L584 40.00Z"/></defs>
+  <g fill="#17120e" stroke="#17120e" stroke-width="13.0" stroke-linejoin="round"><use href="#word" transform="translate(0.60 2.00)"/><use href="#word" transform="translate(1.20 4.00)"/><use href="#word" transform="translate(1.80 6.00)"/><use href="#word" transform="translate(2.40 8.00)"/><use href="#word" transform="translate(3.00 10.00)"/><use href="#word" transform="translate(3.60 12.00)"/><use href="#word" transform="translate(4.20 14.00)"/><use href="#word" transform="translate(4.80 16.00)"/><use href="#word" transform="translate(5.40 18.00)"/><use href="#word" transform="translate(6.00 20.00)"/><use href="#word" transform="translate(6.60 22.00)"/><use href="#word" transform="translate(7.20 24.00)"/><use href="#word" transform="translate(7.80 26.00)"/><use href="#word" transform="translate(8.40 28.00)"/></g>
+  <use href="#word" fill="none" stroke="#17120e" stroke-width="13.0" stroke-linejoin="round"/>
+  <use href="#word" fill="#ff4f1a"/>
+  <defs>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9fdc"/><stop offset=".35" stop-color="#c9b5ff"/>
+      <stop offset=".65" stop-color="#99e6ff"/><stop offset="1" stop-color="#fff0a0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(442.2 -140.0) rotate(14) scale(3.333) translate(-14 -13.5)">
+    <path d="M14 24.5C6.4 18.8 2 15 2 9.6 2 5.6 5.1 2.5 9 2.5c2.1 0 4 1.1 5 2.8 1-1.7 2.9-2.8 5-2.8 3.9 0 7 3.1 7 7.1 0 5.4-4.4 9.2-12 14.9z" fill="#17120e" opacity=".25" transform="translate(0 1.2)" stroke="#17120e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M14 24.5C6.4 18.8 2 15 2 9.6 2 5.6 5.1 2.5 9 2.5c2.1 0 4 1.1 5 2.8 1-1.7 2.9-2.8 5-2.8 3.9 0 7 3.1 7 7.1 0 5.4-4.4 9.2-12 14.9z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M14 24.5C6.4 18.8 2 15 2 9.6 2 5.6 5.1 2.5 9 2.5c2.1 0 4 1.1 5 2.8 1-1.7 2.9-2.8 5-2.8 3.9 0 7 3.1 7 7.1 0 5.4-4.4 9.2-12 14.9z" fill="url(#holo)" stroke="#17120e" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M6.5 9.2c0-1.9 1.3-3.3 3-3.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="6.6" cy="12.4" r="1.2" fill="#fff"/>
+  </g>
+</svg>

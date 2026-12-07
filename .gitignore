@@ -1,0 +1,10 @@
+node_modules
+data
+*.db
+*.db-*
+.env
+data-dev
+.review
+.claude/settings.local.json
+.impeccable/config.local.json
+dist-demo

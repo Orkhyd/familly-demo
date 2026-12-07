@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Familly</title>
+  <meta name="theme-color" content="#ff4f1a" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Familly" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Funnel+Display:wght@800&family=Caveat:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/vendor/fullcalendar.js" defer></script>
+  <script src="/vendor/fullcalendar-fr.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3.2" fill="#fff"/><path d="M3.5 8.2A3.2 3.2 0 0 1 6.7 5h10.6a3.2 3.2 0 0 1 3.2 3.2v2.3h-17z" fill="#ff8fc7"/><path d="M8 2.8v4.4M16 2.8v4.4"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 18.1h.01M12 18.1h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2" fill="#7ee0b5"/><rect x="3" y="7.5" width="18" height="4.5" rx="1.8" fill="#ff8fc7"/><path d="M12 7.5V21"/><path d="M12 7.5C9.6 7.5 7.4 6.7 7.4 5.1c0-1.2 1-2 2.2-1.8C11 3.5 12 5.4 12 7.5zM12 7.5c2.4 0 4.6-.8 4.6-2.4 0-1.2-1-2-2.2-1.8C13 3.5 12 5.4 12 7.5z" fill="#ffd23f"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 2.8a6.3 6.3 0 0 0-3.7 11.4c.8.6 1.2 1.3 1.2 2.1v.7h5v-.7c0-.8.4-1.5 1.2-2.1A6.3 6.3 0 0 0 12 2.8z" fill="#ffd23f"/><path d="M9.6 19.3h4.8M10.6 21.8h2.8"/><path d="M9 8.6a3.3 3.3 0 0 1 2-2.4" stroke="#fff" stroke-width="1.8"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 12h16v5.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#8ec5ff"/><path d="M4 14.8H2M20 14.8h2"/><path d="M5.5 12a6.5 5.2 0 0 1 13 0z" fill="#fff"/><circle cx="12" cy="4.4" r="1.4" fill="#ff4f1a"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.8 4h2.6l1 4" /><path d="M6.4 8h14.2l-1.8 6.4a1.8 1.8 0 0 1-1.7 1.3H9.3a1.8 1.8 0 0 1-1.7-1.4z" fill="#7ee0b5"/><circle cx="9.6" cy="19.5" r="1" fill="currentColor"/><circle cx="17" cy="19.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#ff8fc7"/><path d="M8.8 10h.01M15.2 10h.01" stroke-width="3"/><path d="M8.4 14.2c.9 1.7 2.1 2.5 3.6 2.5s2.7-.8 3.6-2.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.2 3h3.6l.6 2.5 1.6.9 2.4-.8 1.8 3.1-1.9 1.7v1.8l1.9 1.7-1.8 3.1-2.4-.8-1.6.9-.6 2.5h-3.6l-.6-2.5-1.6-.9-2.4.8-1.8-3.1 1.9-1.7v-1.8L3.8 8.7l1.8-3.1 2.4.8 1.6-.9z" fill="#ffd23f"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#7ee0b5"/><path d="M7.6 12.4l3 3 5.8-6.4"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.8l4.4 4.4L19 7.4" stroke-width="2.75"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 9a2.5 2.5 0 0 1 2.5-2.5h1.2l1.3-2.2h7l1.3 2.2H18A2.5 2.5 0 0 1 20.5 9v8a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z" fill="#8ec5ff"/><circle cx="12" cy="12.8" r="3.4" fill="#fff"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.2" fill="#ff8fc7"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5.5L4 10l4.5 4.5"/><path d="M4.5 10H15a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="6.2" y="2.8" width="11.6" height="18.4" rx="3" fill="#fff"/><path d="M12 7.5v6.5M9.2 11.4L12 14.2l2.8-2.8"/><path d="M10.5 18h3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5.8 16.5V11a6.2 6.2 0 0 1 12.4 0v5.5l1.6 2H4.2z" fill="#ffd23f"/><path d="M12 2.8v2M10 21.2h4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-6.7-6-6.7-11.3a6.7 6.7 0 0 1 13.4 0C18.7 15.5 12 21.5 12 21.5z" fill="#ff8fc7"/><circle cx="12" cy="10.2" r="2.3" fill="#fff"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.2 2.5h7.3A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="#ffd23f"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.4 4.2a2.1 2.1 0 0 1 3 0l.4.4a2.1 2.1 0 0 1 0 3L8.6 18.8z" fill="#ffd23f"/><path d="M14.4 6.2l3.4 3.4"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.6 21.2c-2-1.3-3.3-3.4-3.3-5.8 0-1 .8-1.7 1.7-1.5l1.6.4V8.2a1.5 1.5 0 0 1 3 0v3.3V5.5a1.5 1.5 0 0 1 3 0v6V6.7a1.5 1.5 0 0 1 3 0v4.8V9a1.5 1.5 0 0 1 3 0v6.4c0 3.4-2.3 5.8-5.2 5.8z" fill="#ffd23f"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.6" fill="#fff"/><path d="M12 9.4v4.2l2.6 1.6M9.8 2.8h4.4M12 2.8v2.8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="16.6" cy="8.6" r="2.7" fill="#8ec5ff"/><path d="M15.6 14.2a5 5 0 0 1 5.8 5.8h-5" fill="#8ec5ff"/><circle cx="9" cy="8.2" r="3.2" fill="#ff8fc7"/><path d="M3.2 20a5.8 5.8 0 0 1 11.6 0z" fill="#ff8fc7"/></symbol>
+    <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7.4 15.2A4.2 4.2 0 0 1 6.8 7a5 5 0 0 1 10.4 0 4.2 4.2 0 0 1-.6 8.2V20a1 1 0 0 1-1 1H8.4a1 1 0 0 1-1-1z" fill="#fff"/><path d="M7.4 17.4h9.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.6 10.4L12 14.8l4.4-4.4"/><path d="M4.5 18.5v1A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-width="2.6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5" stroke-width="2.6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5.5L8.5 12l6.5 6.5" stroke-width="2.6"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.4"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15M6 10.5l6-6 6 6" stroke-width="2.6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6" stroke-width="2.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.8v14.4M4.8 12h14.4" stroke-width="2.8"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4.8 12h14.4" stroke-width="2.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2L2.9 17.5a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z" fill="#ffd23f"/><path d="M12 9.6v4M12 17.2h.01" stroke-width="2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="#fff"/><path d="M15.4 15.4l5.2 5.2" stroke-width="2.6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 5H6.5A2 2 0 0 0 4.5 7v10.5a2 2 0 0 0 2 2H17a2 2 0 0 0 2-2V14"/><path d="M14 4.5h5.5V10M19.5 4.5L11 13"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3H14l5 5v11.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z" fill="#fff"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="#8ec5ff"/><circle cx="8.6" cy="9.6" r="1.8" fill="#ffd23f"/><path d="M4 17l5-4.8 4 3.6 2.6-2.4 4.4 3.6"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="#ff8fc7"/><path d="M10 9.4v5.2l4.4-2.6z" fill="#fff"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.8l10-2v11.7"/><circle cx="6.5" cy="17.5" r="2.6" fill="#7ee0b5"/><circle cx="16.5" cy="15.5" r="2.6" fill="#7ee0b5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.7 6.7 19.7l1.1-6L3.4 9.5l6-.8z" fill="#ffd23f"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.6M7.8 7.6L12 3.4l4.2 4.2"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+  </svg>
+  <!-- Login -->
+  <main id="login" class="login" hidden>
+    <div class="login-card">
+      <img class="logo" src="/icons/icon.svg" alt="" width="88" height="88" />
+      <h1 class="brand"><span class="wordmark" role="img" aria-label="Familly"><span>F</span><span>a</span><span>m</span><span class="i">ı</span><span>l</span><span>l</span><span>y</span></span></h1>
+      <form id="login-form">
+        <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+        <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="error" id="login-error" hidden></p>
+        <button class="btn primary" type="submit">Se connecter</button>
+      </form>
+      <div id="google-login" hidden>
+        <div class="or"><span>ou</span></div>
+        <a class="btn google" href="/auth/google">
+          <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Continuer avec Google
+        </a>
+      </div>
+    </div>
+    <p class="legal-links"><a href="/confidentialite">Confidentialité</a> · <a href="/conditions">Conditions d'utilisation</a></p>
+  </main>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <h1 class="brand"><span class="wordmark" role="img" aria-label="Familly"><span>F</span><span>a</span><span>m</span><span class="i">ı</span><span>l</span><span>l</span><span>y</span></span></h1>
+      <span class="me-chip" id="me-chip"></span>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <section id="view-calendar" class="view">
+      <div id="calendar"></div>
+      <div class="card dates-card">
+        <div class="list-head"><h2><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Dates à retenir</h2><button class="btn small" id="add-date"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter</button></div>
+        <p class="muted">Les anniversaires de ceux qui n'ont pas de compte, les mariages… Ils reviennent chaque année dans le calendrier, avec un rappel une semaine avant.</p>
+        <ul class="dates" id="dates"></ul>
+      </div>
+    </section>
+
+    <section id="view-wishlists" class="view" hidden>
+      <div class="people" id="people"></div>
+      <div id="wishlist"></div>
+    </section>
+
+    <section id="view-ideas" class="view" hidden>
+      <div class="list-head"><h2>Boîte à idées</h2><button class="btn primary" id="add-idea"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Proposer</button></div>
+      <p class="muted hint">Des envies de sorties et de moments ensemble. Dis-toi partant·e, et quand une idée plaît, planifie-la dans le calendrier.</p>
+      <div class="chips" id="idea-filters"></div>
+      <div id="ideas"></div>
+    </section>
+
+    <section id="view-recipes" class="view" hidden>
+      <div class="list-head"><h2>Recettes</h2><button class="btn primary" id="add-recipe"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Envoyer</button></div>
+      <input type="search" class="recipe-search" id="recipe-search" placeholder="Une recette, un ingrédient (aubergine…)" autocomplete="off" />
+      <div class="chips" id="recipe-cats"></div>
+      <div id="recipe-queue"></div>
+      <div id="recipe-list"></div>
+    </section>
+
+    <section id="view-shopping" class="view" hidden>
+      <div class="list-head"><h2>Courses</h2><div class="head-actions"><button class="btn small" id="edit-sections" hidden><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg> Rayons</button><button class="btn primary" id="go-shopping" hidden><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg> Faire les courses</button></div></div>
+      <div class="shop-add">
+        <div class="shop-field">
+          <input type="search" id="shop-search" role="combobox" aria-expanded="false" aria-controls="shop-options" aria-autocomplete="list" aria-label="Ajouter un article" placeholder="Ajouter un article (lait, pain…)" autocomplete="off" enterkeyhint="done" />
+          <button type="button" class="shop-clear" id="shop-clear" aria-label="Effacer la recherche" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="suggest" id="shop-suggest" hidden>
+          <div class="suggest-bar" role="group" aria-label="Ordre des articles">
+            <button type="button" data-order="recent" aria-pressed="true">Récents</button>
+            <button type="button" data-order="az" aria-pressed="false">A→Z</button>
+          </div>
+          <ul class="suggest-list" id="shop-options" role="listbox" aria-label="Articles"></ul>
+        </div>
+      </div>
+      <div id="shop-list"></div>
+    </section>
+
+    <section id="view-me" class="view" hidden>
+      <div class="card avatar-card">
+        <h2>Ma tête et ma couleur</h2>
+        <div class="avatar-pick">
+          <span id="my-avatar"></span>
+          <div class="avatar-actions">
+            <button class="btn" id="avatar-roll"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg> Une autre tête</button>
+            <button class="btn small" id="avatar-back" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg> La précédente</button>
+          </div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+        <p class="muted">Ta couleur sert aussi pour tes événements et ton anniversaire dans le calendrier.</p>
+      </div>
+
+      <div class="card" id="roles-card" hidden>
+        <h2>Rôles de la famille</h2>
+        <p class="muted">Les acheteurs voient la liste de courses par rayon, gèrent les parcours des magasins et cochent les articles dans le caddie.</p>
+        <ul class="roles" id="roles"></ul>
+      </div>
+
+      <div class="card" id="push-card">
+        <h2>Notifications</h2>
+        <p class="muted" id="push-status"></p>
+        <div class="google-actions" id="push-actions"></div>
+        <div class="push-prefs" id="push-prefs" hidden></div>
+      </div>
+
+      <div class="card">
+        <h2>Ajouter un appareil</h2>
+        <p class="muted">Pour te connecter aussi sur ton téléphone ou ta tablette : scanne ce code avec l'appareil photo.</p>
+        <div class="qr-wrap"><button class="btn" id="show-qr">Afficher le QR code</button></div>
+        <p class="muted small">Ce code te connecte directement : ne le partage avec personne.</p>
+        <p><button class="btn small" id="rotate-login" type="button">Nouveau lien et déconnecter mes autres appareils</button></p>
+      </div>
+
+      <div class="card" id="google-card" hidden>
+        <h2>Connexion avec Google</h2>
+        <p class="muted" id="google-status"></p>
+        <div class="google-actions" id="google-actions"></div>
+      </div>
+
+      <div class="card">
+        <h2>Voir le calendrier dans mon téléphone</h2>
+        <p class="muted">Abonne-toi une fois : les événements de la famille s'affichent à côté des tiens.</p>
+        <div class="copy-row">
+          <input id="ics-url" readonly />
+          <button class="btn" id="copy-ics">Copier</button>
+        </div>
+        <details>
+          <summary>iPhone</summary>
+          <p>Appuie sur <a id="webcal-link" href="#">ce lien</a> puis sur « S'abonner ».<br />
+          Ou : Réglages › Calendrier › Comptes › Ajouter un compte › Autre › Ajouter un calendrier avec abonnement, et colle l'adresse.</p>
+        </details>
+        <details>
+          <summary>Google Agenda (Android)</summary>
+          <p>Sur un ordinateur, ouvre <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Agenda › Ajouter à partir de l'URL</a> et colle l'adresse. Il apparaîtra ensuite sur le téléphone.<br />
+          <span class="muted">Google met parfois plusieurs heures à afficher les nouveautés.</span></p>
+        </details>
+        <details>
+          <summary>Huawei (et Android sans Google)</summary>
+          <p>L'agenda Huawei ne sait pas s'abonner tout seul : on passe par l'appli gratuite <strong>ICSx⁵</strong>, qui range Familly dans l'agenda du téléphone.</p>
+          <ol>
+            <li>Installe ICSx⁵ depuis <a href="https://f-droid.org/packages/at.bitfire.icsdroid/" target="_blank" rel="noopener">F-Droid</a> (gratuit).</li>
+            <li>Sur le téléphone, appuie sur <a id="webcal-link-android" href="#">ce lien</a> : ICSx⁵ s'ouvre avec l'adresse. Sinon, dans ICSx⁵, appuie sur « + » et colle l'adresse.</li>
+            <li>Choisis une synchronisation toutes les heures, puis valide.</li>
+            <li>Dans l'Agenda Huawei, menu › Calendriers à afficher : coche « Familly ».</li>
+            <li>Pour qu'il se mette à jour : Paramètres › Batterie › Lancement d'applications › ICSx⁵ › gérer manuellement, et active tout.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Outlook</summary>
+          <p>Calendrier › Ajouter un calendrier › S'abonner à partir du web, puis colle l'adresse.</p>
+        </details>
+      </div>
+
+      <div class="card" id="install-card">
+        <h2>Installer l'application</h2>
+        <button class="btn primary" id="install-btn" hidden><svg class="icon" aria-hidden="true"><use href="#i-install"/></svg> Installer sur cet appareil</button>
+        <p class="muted" id="install-help">iPhone : bouton Partager <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> › « Sur l'écran d'accueil ».<br />Android : menu ⋮ › « Installer l'application ».</p>
+      </div>
+
+      <div class="card">
+        <h2>Mot de passe</h2>
+        <form id="password-form" class="inline-form">
+          <input name="current_password" type="password" placeholder="Mot de passe actuel" autocomplete="current-password" hidden />
+          <input name="password" type="password" placeholder="Nouveau mot de passe (12 caractères min.)" autocomplete="new-password" minlength="12" maxlength="1024" required />
+          <button class="btn" type="submit">Changer</button>
+        </form>
+      </div>
+
+      <div class="card soon">
+        <h2>Bientôt…</h2>
+        <p class="muted">Tes propres agendas dans le calendrier, les photos de famille, les recettes… Dis-moi ce que tu voudrais !</p>
+      </div>
+
+      <button class="btn danger wide" id="logout">Se déconnecter</button>
+    </section>
+
+    <!-- Outside the views: a transformed (animating) parent would break position: fixed. -->
+    <button class="fab" id="add-event" aria-label="Ajouter un événement"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+
+    <nav class="tabbar">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <button data-view="calendar" class="active"><span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>Calendrier</button>
+      <button data-view="wishlists"><span><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span>Envies</button>
+      <button data-view="ideas"><span><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>Idées</button>
+      <button data-view="recipes"><span><svg class="icon" aria-hidden="true"><use href="#i-pot"/></svg></span>Recettes</button>
+      <button data-view="shopping"><span><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>Courses</button>
+      <button data-view="me"><span><svg class="icon" aria-hidden="true"><use href="#i-smile"/></svg></span>Moi</button>
+    </nav>
+  </div>
+
+  <!-- Event dialog -->
+  <dialog id="event-dialog">
+    <form id="event-form" method="dialog">
+      <h2 id="event-dialog-title">Nouvel événement</h2>
+      <label>Titre <input name="title" required maxlength="200" /></label>
+      <label class="check allday-field"><input type="checkbox" name="all_day" /> Toute la journée</label>
+      <div class="row">
+        <label><span id="start-label">Début</span> <input name="start" required /></label>
+        <label class="end-field">Fin <input name="end" /></label>
+      </div>
+      <div class="row">
+        <label>Répéter
+          <select name="repeat">
+            <option value="">Jamais</option>
+            <option value="weekly">Chaque semaine</option>
+            <option value="monthly">Chaque mois</option>
+            <option value="yearly">Chaque année</option>
+          </select>
+        </label>
+        <label id="until-field" hidden>Jusqu'au (facultatif) <input name="repeat_until" type="date" /></label>
+      </div>
+      <div id="occasion-field" hidden>
+        <label>C'est…
+          <select name="occasion">
+            <option value="">Un événement annuel</option>
+            <option value="birthday">🎂 Un anniversaire</option>
+            <option value="wedding">💍 Un anniversaire de mariage</option>
+          </select>
+        </label>
+        <label class="check" id="year-unknown-field" hidden><input type="checkbox" name="year_unknown" /> Je ne connais pas l'année</label>
+        <p class="muted small" id="occasion-hint" hidden></p>
+      </div>
+      <label>Lieu
+        <span class="location-row">
+          <input name="location" maxlength="300" placeholder="Adresse, ville, restaurant…" autocomplete="street-address" />
+          <a class="btn small" id="event-map" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Maps</a>
+        </span>
+      </label>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <button type="button" class="folder-chip" id="event-folder" hidden><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Dossier</button>
+      <p class="muted" id="event-meta"></p>
+      <p class="error" id="event-error" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="event-delete" hidden>Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" value="cancel" id="event-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Wishlist item dialog -->
+  <dialog id="item-dialog">
+    <form id="item-form" method="dialog">
+      <h2 id="item-dialog-title">Nouvelle envie</h2>
+      <label>Quoi ? <input name="title" required maxlength="200" placeholder="Un livre, une plante, un week-end…" /></label>
+      <label>Lien (facultatif) <input name="url" type="url" placeholder="https://…" /></label>
+      <div class="row">
+        <label>Prix <input name="price" placeholder="≈ 30 €" maxlength="50" /></label>
+        <label>Envie
+          <select name="priority">
+            <option value="3">★★★ Très envie</option>
+            <option value="2" selected>★★ Envie</option>
+            <option value="1">★ Pourquoi pas</option>
+          </select>
+        </label>
+      </div>
+      <label>Précisions <textarea name="note" rows="3" placeholder="Taille, couleur, modèle…"></textarea></label>
+      <p class="error" id="item-error" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="item-delete" hidden>Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="item-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Idea dialog -->
+  <dialog id="idea-dialog">
+    <form id="idea-form" method="dialog">
+      <h2 id="idea-dialog-title">Nouvelle idée</h2>
+      <label>L'idée <input name="title" required maxlength="200" placeholder="Pique-nique, resto, week-end…" /></label>
+      <div class="row">
+        <label>Genre
+          <select name="category">
+            <option value="sortie">🎟️ Sortie</option>
+            <option value="resto">🍽️ Resto</option>
+            <option value="voyage">🧳 Voyage</option>
+            <option value="nature">🌿 Nature</option>
+            <option value="maison">🏡 À la maison</option>
+            <option value="autre" selected>✨ Autre</option>
+          </select>
+        </label>
+        <label>Durée
+          <select name="duration">
+            <option value="">Quelques heures</option>
+            <option value="soiree">Une soirée</option>
+            <option value="journee">Une journée</option>
+            <option value="weekend">Un week-end</option>
+          </select>
+        </label>
+      </div>
+      <label>Lieu (facultatif) <input name="location" maxlength="300" placeholder="Adresse, ville, restaurant…" /></label>
+      <label>Lien (facultatif) <input name="url" type="url" placeholder="https://…" /></label>
+      <label>Précisions <textarea name="note" rows="3"></textarea></label>
+      <p class="muted" id="idea-meta"></p>
+      <p class="error" id="idea-error" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="idea-delete" hidden>Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="idea-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Date poll dialog -->
+  <dialog id="dates-dialog">
+    <form id="dates-form" method="dialog">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Proposer des dates</h2>
+      <p class="muted" id="dates-for"></p>
+      <div id="date-rows"></div>
+      <button type="button" class="btn small" id="add-date-row"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Une autre date</button>
+      <p class="muted small">L'heure est facultative. Retire toutes les dates pour supprimer le sondage.</p>
+      <p class="error" id="dates-error" hidden></p>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="dates-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Send a recipe (it waits for /recette) -->
+  <dialog id="recipe-send">
+    <form id="recipe-send-form" method="dialog">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-pot"/></svg> Envoyer une recette</h2>
+      <p class="muted">Une photo de la fiche ou du livre, un PDF, ou le texte collé. Elle sera mise au propre dans le cahier.</p>
+      <label id="recipe-title-field">Nom de la recette (facultatif) <input name="title" maxlength="120" placeholder="Moussaka de Mamie" /></label>
+      <label class="btn upload-btn"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Photos ou PDF<input type="file" id="recipe-files" multiple accept="image/*,application/pdf" hidden /></label>
+      <ul class="picked" id="recipe-picked"></ul>
+      <fieldset class="split-choice" id="recipe-split" hidden>
+        <legend>Ces fichiers sont…</legend>
+        <label class="check"><input type="radio" name="split" value="one" checked /> les pages d'une même recette</label>
+        <label class="check"><input type="radio" name="split" value="each" /> une recette par fichier, titre trouvé tout seul</label>
+      </fieldset>
+      <label id="recipe-text-field">Ou le texte de la recette <textarea name="text" rows="4" placeholder="Colle ici une recette copiée…"></textarea></label>
+      <label>Un mot pour la mise au propre (facultatif) <input name="note" maxlength="1000" placeholder="C'est la version sans lait, pour 8" /></label>
+      <div id="recipe-send-progress"></div>
+      <p class="error" id="recipe-send-error" hidden></p>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="recipe-send-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Envoyer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- A recipe -->
+  <dialog id="recipe-sheet" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small" id="recipe-meta"></p><h2 id="recipe-title"></h2></div>
+      <button type="button" class="btn small" id="recipe-close">Fermer</button>
+    </div>
+    <div id="recipe-body"></div>
+    <div class="placing-bar" id="placing-bar" hidden>
+      <span>Touche l'endroit où glisser ta note</span>
+      <button type="button" class="btn small" id="placing-cancel">Annuler</button>
+    </div>
+  </dialog>
+
+  <!-- "Je l'ai faite" -->
+  <dialog id="cook-dialog">
+    <form id="cook-form" method="dialog">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg> Je l'ai faite</h2>
+      <label>Le <input type="date" name="cooked_on" required /></label>
+      <div class="stars-pick" id="stars-pick" role="radiogroup" aria-label="Note"></div>
+      <label>Notes <textarea name="notes" rows="3" placeholder="Un peu moins de sel la prochaine fois…"></textarea></label>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cook-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Handwritten note -->
+  <dialog id="note-dialog">
+    <form id="note-form" method="dialog">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Une note dans la marge</h2>
+      <textarea name="text" rows="3" maxlength="500" required placeholder="Moi j'en mets 600 g…"></textarea>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="note-cancel">Annuler</button>
+        <button type="submit" class="btn primary">Choisir où la placer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="shop-add-dialog" class="pane">
+    <form id="shop-add-form" method="dialog">
+      <div class="pane-head">
+        <h2 id="shop-add-title">Nouvel article</h2>
+        <button type="button" class="btn small" id="shop-add-cancel" aria-label="Annuler"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button type="submit" class="btn primary small" id="shop-add-save">Ajouter</button>
+      </div>
+      <div class="pane-body" tabindex="-1">
+        <label>Article <input name="name" maxlength="80" placeholder="Lait demi-écrémé" /></label>
+        <p class="field-label">Type de produit</p>
+        <div class="section-pick" id="shop-sections"></div>
+        <div class="row">
+          <label>Quantité habituelle <input name="default_qty" inputmode="decimal" placeholder="1" /></label>
+          <label>Unité (facultatif) <input name="unit" maxlength="20" placeholder="kg, paquet, bouteille…" /></label>
+        </div>
+        <label>Précision (facultatif) <input name="note" maxlength="200" placeholder="Bio, la marque habituelle…" /></label>
+        <p class="error" id="shop-add-error" hidden></p>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="shop-edit-dialog" class="pane">
+    <form id="shop-edit-form" method="dialog">
+      <div class="pane-head">
+        <h2 id="shop-edit-title">Modifier</h2>
+        <button type="button" class="btn small" id="shop-edit-cancel" aria-label="Annuler"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button type="submit" class="btn primary small" id="shop-edit-save">Enregistrer</button>
+      </div>
+      <div class="pane-body" tabindex="-1">
+        <label>Quantité <span class="qty-row"><input name="qty" inputmode="decimal" /><span id="shop-edit-unit" class="muted"></span></span></label>
+        <label>Précision (facultatif) <input name="note" maxlength="200" placeholder="Bio, la marque habituelle…" /></label>
+        <p class="field-label">Type de produit</p>
+        <div class="section-pick" id="shop-edit-sections"></div>
+        <p class="muted small">Change le rayon de cet article pour toute la famille, et pour les prochaines fois.</p>
+        <p class="error" id="shop-edit-error" hidden></p>
+        <button type="button" class="btn danger wide" id="shop-edit-remove">Retirer de la liste</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Buyer: pick a route plan -->
+  <dialog id="route-pick" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg> Faire les courses</p><h2>Quel magasin ?</h2></div>
+      <button type="button" class="btn small" id="route-pick-close">Fermer</button>
+    </div>
+    <div id="route-list"></div>
+    <button type="button" class="btn" id="route-new"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Nouveau parcours</button>
+  </dialog>
+
+  <!-- Buyer: edit a route plan (the order of the sections in the shop) -->
+  <dialog id="route-editor" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small">Parcours du magasin</p><h2 id="route-editor-title">Nouveau parcours</h2></div>
+      <button type="button" class="btn small" id="route-editor-close">Fermer</button>
+    </div>
+    <label>Magasin <input id="route-name" maxlength="60" placeholder="Leclerc de Colmar" /></label>
+    <p class="muted small">Glisse les rayons (<svg class="icon" aria-hidden="true"><use href="#i-grip"/></svg>) dans l'ordre où tu les croises dans le magasin.</p>
+    <ol class="route-order" id="route-order"></ol>
+    <p class="error" id="route-error" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn danger" id="route-delete" hidden>Supprimer</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" id="route-save">Enregistrer</button>
+    </div>
+  </dialog>
+
+  <!-- Buyer or admin: the shop sections (name, emoji, usual order) -->
+  <dialog id="sections-editor" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small">Liste de courses</p><h2>Rayons</h2></div>
+      <button type="button" class="btn small" id="sections-editor-close">Fermer</button>
+    </div>
+    <p class="muted small">Renomme, change l'emoji, glisse (<svg class="icon" aria-hidden="true"><use href="#i-grip"/></svg>) pour l'ordre habituel, ajoute ou supprime des rayons.</p>
+    <ol class="route-order section-order" id="section-order"></ol>
+    <button type="button" class="btn" id="section-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter un rayon</button>
+    <div id="section-removed" hidden></div>
+    <p class="error" id="sections-error" hidden></p>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" id="sections-save">Enregistrer</button>
+    </div>
+  </dialog>
+
+  <!-- Buyer: in the shop -->
+  <dialog id="shop-mode" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small" id="shop-mode-route"></p><h2 id="shop-mode-progress"></h2></div>
+      <button type="button" class="btn small" id="shop-mode-close">Fermer</button>
+    </div>
+    <div id="shop-mode-body"></div>
+    <button type="button" class="btn primary wide" id="shop-finish"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Terminer les courses</button>
+  </dialog>
+
+  <!-- Folder of an idea or an event -->
+  <dialog id="folder-dialog" class="sheet">
+    <div class="sheet-head">
+      <div><p class="muted small"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Dossier</p><h2 id="folder-title"></h2></div>
+      <button type="button" class="btn small" id="folder-close">Fermer</button>
+    </div>
+    <label class="btn primary upload-btn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter<input type="file" id="folder-input" multiple hidden /></label>
+    <p class="muted small">25 Mo maximum par fichier. Les photos gardent leur qualité d'origine.</p>
+    <div id="upload-queue"></div>
+    <div id="folder-body"></div>
+  </dialog>
+
+  <!-- PDF viewer -->
+  <dialog id="pdf-viewer">
+    <div class="pdf-bar">
+      <span class="pdf-name" id="pdf-name"></span>
+      <span class="muted small" id="pdf-pages"></span>
+      <button type="button" class="btn small" id="pdf-zoom-out" aria-label="Dézoomer"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button type="button" class="btn small" id="pdf-zoom-in" aria-label="Zoomer"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <a class="btn small" id="pdf-download" aria-label="Télécharger"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+      <button type="button" class="btn small" id="pdf-close" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="pdf-pages" id="pdf-body"></div>
+  </dialog>
+
+  <!-- Full-screen photo viewer -->
+  <dialog id="lightbox">
+    <img id="lightbox-img" alt="" />
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <span class="spacer"></span>
+      <a class="btn small" id="lightbox-download" aria-label="Télécharger"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+      <button type="button" class="btn small danger" id="lightbox-delete" hidden>Supprimer</button>
+      <button type="button" class="btn small" id="lightbox-close" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

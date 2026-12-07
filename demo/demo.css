@@ -1,0 +1,5 @@
+.demo-login-help { margin-top: 1.4rem; font-size: 0.9rem; text-align: center; }
+.demo-login-help p { margin: 0 0 0.6rem; }
+.demo-login-members { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.demo-login-members .btn { width: auto; }
+#push-card, .card:has(.qr-wrap), .card:has(#ics-url) { display: none; }
