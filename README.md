@@ -1,6 +1,6 @@
 # Familly
 
-A private, self-hosted home on the web for one family: the household shopping list, a shared calendar with everyone's birthdays, wishlists, outing ideas and family recipes. Live demo: https://familly-demo.orkhyd.com
+A private, self-hosted home on the web for one family: the household shopping list, a shared calendar with everyone's birthdays, wishlists, outing ideas and family recipes. Live demo: https://familly-app-demo.orkhyd.com
 
 ## What it does
 
